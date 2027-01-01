@@ -93,9 +93,11 @@ final readonly class TypeName
      */
     public function qualifiedName(): string
     {
-        return $this->namespaceName === null
-             ? $this->simpleName
-             : $this->namespaceName . '\\' . $this->simpleName;
+        if ($this->namespaceName === null) {
+            return $this->simpleName;
+        }
+
+        return $this->namespaceName . '\\' . $this->simpleName;
     }
 
     public function isNamespaced(): bool
