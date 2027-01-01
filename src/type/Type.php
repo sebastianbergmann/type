@@ -71,7 +71,11 @@ abstract class Type
 
     public function asString(): string
     {
-        return ($this->allowsNull() ? '?' : '') . $this->name();
+        if ($this->allowsNull()) {
+            return '?' . $this->name();
+        }
+
+        return $this->name();
     }
 
     /**

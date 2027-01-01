@@ -79,9 +79,15 @@ final readonly class TypeName
             $namespaceName = null;
         }
 
+        $qualifiedName = $simpleName;
+
+        if ($namespaceName !== null) {
+            $qualifiedName = $namespaceName . '\\' . $simpleName;
+        }
+
         $this->namespaceName = $namespaceName;
         $this->simpleName    = $simpleName;
-        $this->qualifiedName = $namespaceName === null ? $simpleName : $namespaceName . '\\' . $simpleName;
+        $this->qualifiedName = $qualifiedName;
     }
 
     public function namespaceName(): ?string
