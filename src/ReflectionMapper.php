@@ -32,11 +32,17 @@ final class ReflectionMapper
         $parameters = [];
 
         foreach ($reflector->getParameters() as $parameter) {
-            $type = $parameter->getType();
+            $parameterType = $parameter->getType();
+
+            if ($parameterType === null) {
+                $type = new UnknownType;
+            } else {
+                $type = $this->mapType($parameterType, $reflector);
+            }
 
             $parameters[] = new Parameter(
                 $parameter->getName(),
-                $type === null ? new UnknownType : $this->mapType($type, $reflector),
+                $type,
             );
         }
 
