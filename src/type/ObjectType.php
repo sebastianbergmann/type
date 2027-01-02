@@ -91,7 +91,7 @@ final class ObjectType extends Type
     private function canonicalClassName(string $name): string
     {
         if (class_exists($name) || interface_exists($name)) {
-            return (new ReflectionClass($name))->getName();
+            return new ReflectionClass($name)->getName();
         }
 
         return $name;
